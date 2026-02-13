@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для Самой Лучшей 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+
+    /* ========== ОБЩИЕ ЭКРАНЫ ========== */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+      z-index: 1;
+    }
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    /* ========== ЭКРАН 1: Вопрос ========== */
+    .screen-1 {
+      background: linear-gradient(160deg, #b19cd9 0%, #9b7dd4 40%, #7b5cb8 100%);
+    }
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: 28px;
+      padding: 48px 40px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+      animation: cardAppear 1s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    }
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .card .title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #6b4c9e;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .card .title .hearts {
+      font-size: 2rem;
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+    .card .kiss {
+      font-size: 4rem;
+      margin: 12px 0;
+      animation: float 4s ease-in-out infinite;
+    }
+    .card .hearts-around {
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+    }
+    .card .question {
+      font-size: 1.25rem;
+      color: #333;
+      margin: 24px 0 28px;
+      font-weight: 700;
+    }
+    .buttons-wrap {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 56px;
+    }
+    .btn-no-spacer {
+      width: 100px;
+      height: 48px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+    .btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #7b5cb8 0%, #6b4c9e 100%);
+      color: #fff;
+      min-width: 120px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-no {
+      background: #fff;
+      color: #333;
+      border: 2px solid #e8e8e8;
+      position: absolute;
+      right: 40px;
+      bottom: 40px;
+      transition: left 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), right 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), bottom 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.6s ease, filter 0.6s ease;
+    }
+    .btn-no.hiding {
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.15);
+      filter: blur(6px);
+    }
+    .btn-no.gone {
+      display: none;
+    }
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.28); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ========== ЭКРАН 2: Ты серьёзно ========== */
+    .screen-2 {
+      background: #2c5282;
+    }
+    .screen-2 .cat {
+      font-size: 5rem;
+      margin-bottom: 16px;
+      animation: cry 1.2s ease-in-out infinite;
+    }
+    .screen-2 .text {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .screen-2 .broken {
+      font-size: 4rem;
+    }
+    @keyframes cry {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ========== ЭКРАН 3: Розыгрыш ========== */
+    .screen-3 {
+      background: linear-gradient(90deg, #f6b093 0%, #f9c87a 50%, #f4a460 100%);
+    }
+    .screen-3 .laugh {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      letter-spacing: 8px;
+    }
+    .screen-3 .joke-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #333;
+      text-align: center;
+      line-height: 1.4;
+      max-width: 340px;
+      margin-bottom: 24px;
+    }
+    .screen-3 .fists {
+      font-size: 2.5rem;
+      letter-spacing: 16px;
+    }
+
+    /* ========== ЭКРАН 4: Ура, счастлив ========== */
+    .screen-4 {
+      background: linear-gradient(180deg, #ff9ec5 0%, #ffb3d0 50%, #ffc4dc 100%);
+    }
+    .screen-4 .success-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .screen-4 .photos {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .screen-4 .photo-box {
+      width: 140px;
+      height: 180px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #ffb3d0;
+    }
+    .screen-4 .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .screen-4 .bottom-hearts {
+      font-size: 2rem;
+      animation: heartPulse 1.2s ease-in-out infinite;
+    }
+    .screen-4 .success-title,
+    .screen-4 .photos,
+    .screen-4 .bottom-hearts {
+      animation: slideUp 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    }
+    .screen-4 .photos { animation-delay: 0.2s; }
+    .screen-4 .bottom-hearts { animation-delay: 0.4s; }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ЭКРАН 1: Вопрос -->
+  <div class="screen screen-1 active" id="screen1">
+    <div class="card" id="card">
+      <div class="title">
+        <span class="hearts">💕</span>
+        Для самой Валентинистой кошки!
+        <span class="hearts">💕</span>
+      </div>
+      <div class="kiss">😘</div>
+      <div class="hearts-around">❤️ ❤️ ❤️</div>
+      <p class="question">Будешь моей Кошкотинкой?</p>
+      <div class="buttons-wrap" id="buttonsWrap">
+        <button type="button" class="btn btn-yes" id="btnYes">Да! 💖</button>
+        <div class="btn-no-spacer" aria-hidden="true"></div>
+      </div>
+      <button type="button" class="btn btn-no" id="btnNo">Нет</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: Серёзно??? -->
+  <div class="screen screen-2" id="screen2">
+    <div class="cat">😿</div>
+    <p class="text">Ты серьёзно???</p>
+    <div class="broken">💔</div>
+  </div>
+
+  <!-- ЭКРАН 3: Розыгрыш -->
+  <div class="screen screen-3" id="screen3">
+    <div class="laugh">😂 😂 😂</div>
+    <p class="joke-text">ХАХАХАХА!!! Как легко<br>повелась!<br><br>Думала я дам тебе такую<br>возможность?!</p>
+    <div class="fists">👊 👊</div>
+  </div>
+
+  <!-- ЭКРАН 4: Ура -->
+  <div class="screen screen-4" id="screen4">
+    <div class="success-title">Ураа! Коты теперь вместе! 💕 💕</div>
+    <div class="photos">
+      <div class="photo-box" id="photo1"><img src="photo1.jpg" alt="Мы"></div>
+      <div class="photo-box" id="photo2"><img src="photo2.jpg" alt="Мы"></div>
+    </div>
+    <div class="bottom-hearts">💛 💛</div>
+  </div>
+
+  <script>
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    const screen3 = document.getElementById('screen3');
+    const screen4 = document.getElementById('screen4');
+    const card = document.getElementById('card');
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const buttonsWrap = document.getElementById('buttonsWrap');
+
+    let noButtonGone = false;
+
+    function showScreen(screen) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      screen.classList.add('active');
+    }
+
+    // Проверка пересечения двух прямоугольников (с отступом)
+    function overlaps(x, y, w, h, yLeft, yTop, yW, yH, margin) {
+      return x < yLeft + yW + margin && x + w > yLeft - margin &&
+             y < yTop + yH + margin && y + h > yTop - margin;
+    }
+
+    // Убегающая кнопка "Нет" — двигается по всей карточке, не заходя на "Да"
+    function moveNoButton() {
+      if (noButtonGone) return;
+      const cardRect = card.getBoundingClientRect();
+      const noRect = btnNo.getBoundingClientRect();
+      const yesRect = btnYes.getBoundingClientRect();
+      const padding = 12;
+      const margin = 10; // отступ от кнопки "Да"
+      const yLeft = yesRect.left - cardRect.left;
+      const yTop = yesRect.top - cardRect.top;
+      const maxX = cardRect.width - noRect.width - padding * 2;
+      const maxY = cardRect.height - noRect.height - padding * 2;
+      let newX, newY;
+      for (let i = 0; i < 25; i++) {
+        newX = padding + Math.random() * Math.max(0, maxX);
+        newY = padding + Math.random() * Math.max(0, maxY);
+        if (!overlaps(newX, newY, noRect.width, noRect.height, yLeft, yTop, yesRect.width, yesRect.height, margin)) break;
+      }
+      btnNo.style.right = 'auto';
+      btnNo.style.bottom = 'auto';
+      btnNo.style.left = newX + 'px';
+      btnNo.style.top = newY + 'px';
+      btnNo.style.transform = 'none';
+    }
+
+    function nearNoButton(clientX, clientY) {
+      const btn = btnNo.getBoundingClientRect();
+      const cx = btn.left + btn.width / 2;
+      const cy = btn.top + btn.height / 2;
+      return Math.hypot(clientX - cx, clientY - cy) < 100;
+    }
+
+    card.addEventListener('mouseenter', () => moveNoButton());
+    card.addEventListener('mousemove', (e) => {
+      if (noButtonGone) return;
+      if (nearNoButton(e.clientX, e.clientY)) moveNoButton();
+    });
+    card.addEventListener('touchmove', (e) => {
+      if (noButtonGone) return;
+      const t = e.touches[0];
+      if (t && nearNoButton(t.clientX, t.clientY)) {
+        moveNoButton();
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // "Да" — только по явному клику, не от наведения
+    btnYes.addEventListener('click', (e) => {
+      if (e.target !== btnYes || !e.isTrusted) return;
+      showScreen(screen4);
+    });
+
+    btnNo.addEventListener('click', () => {
+      showScreen(screen2);
+      setTimeout(() => {
+        showScreen(screen3);
+        setTimeout(() => {
+          showScreen(screen1);
+          requestAnimationFrame(() => {
+            btnNo.classList.add('hiding');
+            setTimeout(() => {
+              btnNo.classList.add('gone');
+              noButtonGone = true;
+            }, 500);
+          });
+        }, 3000);
+      }, 2500);
+    });
+
+    // Фото на последнем экране: photo1.png и photo2.png в папке valentine.
+  </script>
+</body>
+</html>
